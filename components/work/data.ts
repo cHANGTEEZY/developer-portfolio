@@ -9,31 +9,31 @@ export const WORK = [
   {
     title: "Clinical Talent Australia",
     image: cta,
-    description: "Admin, Web and Mobile App",
+    description: "Admin, web, and mobile",
     href: "https://clinicaltalent.com.au/en",
   },
   {
     title: "Oripari",
     image: oripari,
-    description: "Cross Platform Mobile App",
+    description: "React Native, both stores",
     href: "https://apps.apple.com/np/app/oripari/id6737851096",
   },
   {
     title: "Mr. Valuator",
     image: mrvaluator,
-    description: "Cross Platform Mobile App",
+    description: "Field app for valuers",
     href: "https://apps.apple.com/np/app/mr-valuator/id6761289671",
   },
   {
     title: "MDESK",
     image: mdesk as StaticImageData,
-    description: "Web and Mobile App",
+    description: "Web and mobile",
     href: "https://mdesk.margintopsolutions.com.np/",
   },
   {
     title: "Heart to Help",
     image: hearttohelp as StaticImageData,
-    description: "Web App",
+    description: "Web app, Australia",
     href: "https://hearttohelp.com.au/",
   },
 ] as const satisfies {

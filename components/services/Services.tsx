@@ -8,12 +8,21 @@ import {
   Smartphone,
   User,
   Users,
-  X,
 } from "lucide-react"
 import Image from "next/image"
-import { useEffect, useMemo, useState, type ReactNode } from "react"
+import { useTheme } from "next-themes"
+import { useMemo, useState, type ReactNode } from "react"
 
 import { HairlinePiece } from "@/components/hairline/HairlinePiece"
+import { GlassButton, GlassCard } from "@/components/liquid-glass"
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+} from "@/components/liquid-glass/glass-dialog"
 import { Phone, Rebuild } from "@/components/ui/hairline"
 import { siteConfig } from "@/lib/site"
 
@@ -41,15 +50,15 @@ const SERVICE_CARDS: ServiceCardData[] = [
   {
     tag: "Product",
     titleLead: "Build",
-    titleRest: " web and mobile products that last",
+    titleRest: " the web app and the iOS and Android apps beside it",
     whatItIs: [
-      "React, React Native, and Expo from day one.",
-      "Hands-on delivery from idea to release.",
-      "One developer who ships clearly and quickly.",
+      "React and TypeScript on the web. React Native and Expo on the phones, so both sides share one language.",
+      "A native module in Swift, Kotlin, or Objective-C when the store, the camera, or an existing SDK needs it.",
+      "I stay from the first working screen through the EAS build and the store listing.",
     ],
     whyUs: [
-      "Built in Kathmandu. I own every detail.",
-      "Direct communication and a high bar for the work.",
+      "One developer in Kathmandu. You talk to the person who wrote the files.",
+      "Same constraint as the field apps I shipped across Nepal: the app has to work on a bad connection, not only on office wifi.",
     ],
     figure: Phone,
     figureLabel:
@@ -58,16 +67,16 @@ const SERVICE_CARDS: ServiceCardData[] = [
   {
     tag: "Consulting",
     titleLead: "Improve",
-    titleRest: " your existing app with focused support",
+    titleRest: " a React Native app that is already in the stores",
     whatItIs: [
-      "React Native and Expo upgrades without disruption.",
-      "Performance tuning and codebase stabilization.",
-      "Feature delivery for brownfield products.",
-      "Ongoing engineering support for your internal team.",
+      "Expo and React Native upgrades on a live app, without throwing away the release you have.",
+      "Brownfield work: React Native inside an existing iOS or Android app, plus the native modules the JS side calls.",
+      "Features the product already asks for, including subscriptions, in-app purchases, and Apple Wallet or Google Wallet passes.",
+      "A slow screen or a brittle module, left in a shape the next change can build on.",
     ],
     whyUs: [
-      "I stay practical, transparent, and accountable.",
-      "I keep improving each project over the last one.",
+      "I say what changed in the code, in the same thread as the diff.",
+      "The codebase should be easier to change when I leave than when I arrived.",
     ],
     figure: Rebuild,
     figureLabel:
@@ -78,132 +87,59 @@ const SERVICE_CARDS: ServiceCardData[] = [
 const SERVICE_MODALS: ServiceModalData[] = [
   {
     tag: "Product",
-    title: "From first idea to production release",
+    title: "A new product, from the first screen to the store",
     description:
-      "I started with freelance work in Kathmandu and have spent 3+ years shipping web and mobile apps with React, React Native, and Expo. You work with me from the first call through release.",
+      "I have spent 3+ years shipping web and mobile apps with React, React Native, and Expo, starting from freelance work in Kathmandu. You work with me from the first call through the release.",
     bullets: [
       {
         icon: <Users className="h-4 w-4" />,
-        text: "I stay involved from discovery to launch.",
+        text: "I stay on the project from the first call through the store build.",
       },
       {
         icon: <Clock className="h-4 w-4" />,
-        text: "Reliable communication and consistent delivery cadence.",
+        text: "You hear from me while the work is moving, in the same thread as the code.",
       },
       {
         icon: <Smartphone className="h-4 w-4" />,
-        text: "Web and mobile builds with React, React Native, and Expo.",
+        text: "Web in React, mobile in React Native and Expo, TypeScript on both.",
       },
       {
         icon: <MessageSquare className="h-4 w-4" />,
-        text: "You talk directly to the person writing the code.",
+        text: "You talk to the person editing the files.",
       },
       {
         icon: <Smartphone className="h-4 w-4" />,
-        text: "Strong ownership of code quality and shipped outcomes.",
+        text: "I read the diff before it ships, and I add tests on the paths that fail quietly.",
       },
     ],
-    ctaLabel: "Book a discovery call",
+    ctaLabel: "Book a call",
   },
   {
     tag: "Consulting",
-    title: "Expert support for scaling products",
+    title: "Help on an app that already has users",
     description:
-      "If your app is already live, I plug in where you need me most. From upgrades and performance work to new features, I help you move forward while keeping product quality high.",
+      "If the app is live, I join where it is stuck: an Expo upgrade, a slow screen, or a feature that has to land on the current codebase.",
     bullets: [
       {
         icon: <User className="h-4 w-4" />,
-        text: "Flexible engineering support based on your current priorities.",
+        text: "The scope follows what is blocking the current release.",
       },
       {
         icon: <Clock className="h-4 w-4" />,
-        text: "Fast responses and practical decisions during implementation.",
+        text: "I answer while the change is in progress, so a wrong turn does not sit for a week.",
       },
       {
         icon: <MessageSquare className="h-4 w-4" />,
-        text: "Clear communication with the person doing the work.",
+        text: "You talk to the person editing the files.",
       },
       {
         icon: <Activity className="h-4 w-4" />,
-        text: "Performance improvements, upgrades, and maintainable delivery.",
+        text: "Upgrades, slow screens, and new features, left so the next change can build on them.",
       },
     ],
-    ctaLabel: "Book a discovery call",
+    ctaLabel: "Book a call",
   },
 ]
-
-function ServiceModal({
-  modal,
-  onClose,
-}: {
-  modal: ServiceModalData
-  onClose: () => void
-}) {
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose()
-    }
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [onClose])
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-      role="dialog"
-      aria-modal="true"
-      aria-label={modal.title}
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose()
-      }}
-    >
-      <div className="relative w-full max-w-2xl rounded-[2rem] bg-[#e6e6e6] p-8 text-foreground shadow-xl dark:bg-muted/45">
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-6 right-6 inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
-          aria-label="Close"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
-        <h3 className="pr-12 font-sans text-2xl font-semibold tracking-tight">
-          {modal.title}
-        </h3>
-
-        <p className="mt-4 max-w-[60ch] font-sans text-sm leading-relaxed text-foreground/80">
-          {modal.description}
-        </p>
-
-        <ul className="mt-8 space-y-3 text-sm text-muted-foreground">
-          {modal.bullets.map((b, idx) => (
-            <li
-              key={`${modal.tag}-bullet-${idx}`}
-              className="flex items-start gap-3"
-            >
-              <span className="mt-0.5 inline-flex text-muted-foreground">
-                {b.icon}
-              </span>
-              <span className="font-sans leading-relaxed">{b.text}</span>
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-10">
-          <a
-            href={siteConfig.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onClose}
-            className="inline-flex rounded-full bg-foreground px-6 py-3 font-sans text-sm font-medium text-background transition-colors hover:opacity-90"
-          >
-            {modal.ctaLabel}
-          </a>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 function ServiceCard({
   tag,
@@ -216,11 +152,11 @@ function ServiceCard({
   onOpen,
 }: ServiceCardData & { onOpen: () => void }) {
   return (
-    <article
-      className="flex h-full cursor-pointer flex-col rounded-[2rem] bg-[#e6e6e6] p-8 transition-all duration-300 hover:shadow-md dark:bg-muted/45"
+    <GlassCard
+      className="flex h-full min-w-0 cursor-pointer flex-col rounded-[2rem] p-5 data-[glass-tone=dark]:text-white! data-[glass-tone=light]:text-neutral-900! sm:p-8"
       onClick={onOpen}
     >
-      <div className="flex flex-col gap-3 md:min-h-34">
+      <div className="flex min-w-0 flex-col gap-3">
         <HairlinePiece
           figure={figure}
           label={figureLabel}
@@ -228,14 +164,14 @@ function ServiceCard({
           align="start"
           frame
           isolate
-          className="max-w-[210px]"
+          className="w-full max-w-[210px]"
         />
-        <span className="hidden w-fit rounded-full bg-sky-100 px-3 py-1 font-sans text-xs font-medium text-sky-800 md:inline-flex dark:bg-[#ddfe7a]/60 dark:text-[#ccf959]">
+        <span className="inline-flex w-fit rounded-full bg-sky-100 px-3 py-1 font-sans text-xs font-medium text-sky-800 dark:bg-[#ddfe7a]/60 dark:text-[#ccf959]">
           {tag}
         </span>
-        <h3 className="font-sans text-2xl leading-tight font-semibold tracking-tight">
-          <span className="text-sky-600 dark:text-[#ddfe7a]">{titleLead}</span>
-          <span className="text-foreground">{titleRest}</span>
+        <h3 className="font-sans text-xl leading-tight font-semibold tracking-tight sm:text-2xl">
+          <span className="text-sky-700 dark:text-sky-300">{titleLead}</span>
+          <span>{titleRest}</span>
         </h3>
       </div>
 
@@ -243,7 +179,7 @@ function ServiceCard({
         <p className="font-mono text-xs font-medium tracking-wide text-muted-foreground uppercase">
           What it is
         </p>
-        <ul className="mt-3 min-h-50 space-y-2 font-sans text-sm leading-relaxed text-muted-foreground">
+        <ul className="mt-3 space-y-2 font-sans text-sm leading-relaxed text-muted-foreground">
           {whatItIs.map((line, i) => (
             <li key={`${tag}-what-${i}`}>{line}</li>
           ))}
@@ -252,7 +188,7 @@ function ServiceCard({
 
       <div className="mt-6 hidden border-t border-foreground/20 pt-6 md:block dark:border-border/80">
         <p className="font-mono text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Why me
+          How I work on it
         </p>
         <ul className="mt-3 space-y-2 font-sans text-sm leading-relaxed text-muted-foreground">
           {whyUs.map((line, i) => (
@@ -262,24 +198,26 @@ function ServiceCard({
       </div>
 
       <div className="mt-4 flex justify-start md:mt-auto md:pt-8">
-        <button
-          type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background transition-colors hover:opacity-90"
+        <GlassButton
+          size="sm"
+          icon={<Plus className="size-3.5" />}
           aria-label={`More about ${tag}`}
           onClick={(e) => {
             e.stopPropagation()
             onOpen()
           }}
         >
-          <Plus className="h-5 w-5 stroke-[2.5]" stroke="currentColor" />
-        </button>
+          More
+        </GlassButton>
       </div>
-    </article>
+    </GlassCard>
   )
 }
 
 const Services = () => {
+  const { resolvedTheme } = useTheme()
   const [openTag, setOpenTag] = useState<ServiceCardData["tag"] | null>(null)
+  const [panel, setPanel] = useState<ServiceModalData | null>(null)
 
   const modalByTag = useMemo(() => {
     const map = new Map<ServiceCardData["tag"], ServiceModalData>()
@@ -287,37 +225,45 @@ const Services = () => {
     return map
   }, [])
 
-  const activeModal = openTag ? modalByTag.get(openTag) : null
+  function openService(tag: ServiceCardData["tag"]) {
+    const modal = modalByTag.get(tag)
+    if (!modal) return
+    setPanel(modal)
+    setOpenTag(tag)
+  }
 
   return (
     <>
       <TechStackLogos className="mb-10 sm:mb-12" />
-      <section className="rounded-[2rem] bg-muted-foreground/10 p-6">
-        <div className="mt-5 px-6 text-center sm:px-10">
+      <section className="@container rounded-[2rem] bg-muted p-3 sm:p-6">
+        <div className="mt-4 px-2 text-center sm:mt-5 sm:px-10">
           <span className="font-mono text-xs text-muted-foreground">
             Services
           </span>
-          <h2 className="mt-2 font-sans text-2xl font-semibold">
-            Built in Kathmandu, delivered everywhere.
+          <h2 className="mt-2 font-sans text-xl font-semibold sm:text-2xl">
+            Web and mobile, built in Kathmandu.
           </h2>
-          <h2 className="font-sans text-2xl font-semibold text-muted-foreground">
-            Whether you are launching from scratch or improving an existing app,
-            I build with React, React Native, and Expo.
+          <h2 className="font-sans text-xl font-semibold text-muted-foreground sm:text-2xl">
+            New apps, and apps that are already live. React on the web, React
+            Native and Expo on mobile, TypeScript on both.
           </h2>
         </div>
 
-        <div className="flex flex-col gap-6">
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:items-stretch">
+        <div className="flex flex-col gap-4 sm:gap-6">
+          <div className="mt-8 grid grid-cols-1 gap-4 @min-[52rem]:grid-cols-2 @min-[52rem]:items-stretch sm:mt-10 sm:gap-6">
             {SERVICE_CARDS.map((card) => (
               <ServiceCard
-                key={card.tag}
+                key={`${card.tag}-${resolvedTheme ?? "theme"}`}
                 {...card}
-                onOpen={() => setOpenTag(card.tag)}
+                onOpen={() => openService(card.tag)}
               />
             ))}
           </div>
 
-          <div className="flex flex-col items-center justify-center gap-4 rounded-[2rem] bg-[#e6e6e6] p-8 dark:bg-muted/45">
+          <GlassCard
+            key={resolvedTheme ?? "theme"}
+            className="flex flex-col items-center justify-center gap-4 rounded-[2rem] p-8 data-[glass-tone=dark]:text-white! data-[glass-tone=light]:text-neutral-900!"
+          >
             <div className="flex items-center justify-center gap-3">
               <div className="relative h-10 w-auto">
                 <Image
@@ -338,18 +284,65 @@ const Services = () => {
                 />
               </div>
             </div>
-            <span className="font-mono text-xs">MY STANCE ON AI</span>
+            <span className="font-mono text-xs">How I use AI</span>
             <p className="px-4 text-center font-sans text-sm leading-relaxed">
-              I use AI as a supporting tool, not a replacement for engineering
-              judgment. I still write with care, review thoroughly, and take
-              full ownership of every line I ship.
+              I use AI to draft and to search. I still read the diff. A change
+              I can&apos;t explain does not go out.
             </p>
-          </div>
+          </GlassCard>
         </div>
 
-        {activeModal ? (
-          <ServiceModal modal={activeModal} onClose={() => setOpenTag(null)} />
-        ) : null}
+        <GlassDialog
+          key={resolvedTheme ?? "theme"}
+          open={openTag !== null}
+          onOpenChange={(open) => {
+            if (!open) setOpenTag(null)
+          }}
+          onOpenChangeComplete={(open) => {
+            if (!open) setPanel(null)
+          }}
+        >
+          {panel ? (
+            <GlassDialogContent className="data-[glass-tone=dark]:text-white! data-[glass-tone=light]:text-neutral-900!">
+              <GlassDialogTitle className="font-sans">
+                {panel.title}
+              </GlassDialogTitle>
+              <GlassDialogDescription className="font-sans">
+                {panel.description}
+              </GlassDialogDescription>
+              <ul className="max-h-[40dvh] min-h-0 space-y-3 overflow-y-auto text-sm text-muted-foreground">
+                {panel.bullets.map((b, idx) => (
+                  <li
+                    key={`${panel.tag}-bullet-${idx}`}
+                    className="flex items-start gap-3"
+                  >
+                    <span className="mt-0.5 inline-flex text-muted-foreground">
+                      {b.icon}
+                    </span>
+                    <span className="font-sans leading-relaxed">{b.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <GlassDialogFooter>
+                <GlassDialogClose>Close</GlassDialogClose>
+                <GlassButton
+                  asChild
+                  material="tinted"
+                  size="lg"
+                  className="bg-[#0088ff] text-white"
+                >
+                  <a
+                    href={siteConfig.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {panel.ctaLabel}
+                  </a>
+                </GlassButton>
+              </GlassDialogFooter>
+            </GlassDialogContent>
+          ) : null}
+        </GlassDialog>
       </section>
     </>
   )

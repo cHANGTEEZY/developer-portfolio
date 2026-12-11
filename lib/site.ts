@@ -19,7 +19,7 @@ export const siteConfig = {
   phoneE164: "+9779841957899",
   whatsappUrl: "https://wa.me/9779841957899",
   description:
-    "Kathmandu-based React and React Native developer. I build web and mobile products with React, React Native, Expo, and TypeScript.",
+    "React and React Native developer in Kathmandu. I ship web apps and Expo apps in TypeScript, including offline field tools and store releases.",
   keywords: [
     "React developer",
     "React Native",

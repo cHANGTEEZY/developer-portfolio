@@ -194,3 +194,17 @@ html.cat-cursor textarea,
 html.cat-cursor [contenteditable="true"] {
   cursor: text !important;
 }
+
+/* Dialogs use the top layer. The UA popover style would otherwise center this node and paint a canvas behind the cat. */
+[data-cat-cursor] {
+  position: fixed;
+  inset: auto;
+  top: 0;
+  left: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  color: inherit;
+}

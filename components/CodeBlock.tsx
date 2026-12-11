@@ -7,7 +7,7 @@ export default function CodeBlock() {
     <TerminalWindow>
       <div className="flex flex-col items-baseline">
         <TerminalPromptLine command='locate "requested_resource"' />
-        <TerminalErrorLine message="Path not found in current architecture." />
+        <TerminalErrorLine message="No page at this path." />
         <TerminalPromptLine command="checkout main" />
       </div>
     </TerminalWindow>

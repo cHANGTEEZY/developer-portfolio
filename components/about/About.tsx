@@ -5,35 +5,34 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 
 import { HairlinePiece } from "@/components/hairline/HairlinePiece";
+import { GlassButton } from "@/components/liquid-glass";
 import { Keyboard } from "@/components/ui/hairline";
 import { siteConfig } from "@/lib/site";
 
-import Button from "../composition/Button";
-
 const PARAGRAPHS = [
-  "It started with a laptop and a deadline. My first projects were freelance jobs, built late at night in Kathmandu, figuring things out one bug at a time.",
-  "Over 3 years later, that habit hasn't changed. I've worked with software companies in Lalitpur and with clients in Nepal and Australia, building everything from offline field apps used across all 77 districts of Nepal, to community apps on Google Play and the App Store, to dashboards that teams use every day.",
-  "I work mainly with React, React Native and Expo, with TypeScript and Node.js behind them. I didn't just pick these tools up. I enjoy working with them, and I've built my whole workflow around them.",
-  "I work alone, on purpose. When you hire me, you talk to the person writing your code. No account managers, no hand-offs, no getting lost in translation. I keep things simple: write clean code, communicate openly, own the work fully, and make each project better than the last.",
-  "Kathmandu is where I work. Everywhere else is where I deliver.",
+  "The first jobs were freelance sites, built late at night in Kathmandu, usually because someone needed them by morning.",
+  "Three years on, the clients are software companies in Lalitpur and teams in Nepal and Australia. Some of that work is offline field apps used across all 77 districts, so they have to keep recording when the connection drops. Some of it is community apps on Google Play and the App Store. Some of it is dashboards a team opens every day.",
+  "Day to day that is React on the web and React Native with Expo on mobile, TypeScript on both, Node behind the API. When Expo does not wrap a device API, I write the native module in Swift, Kotlin, Objective-C, or Java. I have also put React Native into apps that already had a native shell.",
+  "I work alone. You talk to the person who wrote the code, and that is who answers when a release misbehaves.",
+  "I am in Kathmandu, UTC+5:45. Noon here is morning in London and late afternoon in Sydney.",
 ] as const;
 
 const TIMELINE = [
   {
     label: "The start",
-    text: "Freelance web projects, learning by shipping.",
+    text: "Freelance sites. I learned the job by putting them online.",
   },
   {
     label: "2024",
-    text: "Joined Margintop Solutions and Probits as a web and mobile developer, freelancing on the side.",
+    text: "Joined Margintop Solutions and Probits in Lalitpur as a web and mobile developer, and kept freelancing.",
   },
   {
     label: "Since then",
-    text: "Shipped Oripari to both app stores, built Mr. Valuator for property valuers across Nepal, plus MDESK and client sites in Australia.",
+    text: "Shipped Oripari to the App Store and Google Play, built Mr. Valuator for property valuers working across Nepal, and shipped MDESK plus client sites in Australia.",
   },
   {
     label: "Today",
-    text: "Taking on freelance React and React Native projects worldwide.",
+    text: "Freelance React and React Native, for people who want one person on the code.",
   },
 ] as const;
 
@@ -48,8 +47,8 @@ const About = () => {
           React & React Native developer
         </h2>
         <p className="mx-auto mt-6 max-w-[36rem] font-sans text-lg leading-8 text-muted-foreground">
-          I&apos;m Sushank Gurung, a developer based in Kathmandu. I build web
-          and mobile products with React, React Native, and Expo.
+          I&apos;m Sushank Gurung. I build the web side in React and the
+          mobile side in React Native and Expo, from Kathmandu.
         </p>
         <p className="mt-6 font-mono text-xs text-muted-foreground">
           Kathmandu, Nepal
@@ -113,25 +112,21 @@ const About = () => {
       </figure>
 
       <div className="mt-12 flex flex-col items-center gap-3">
-        <Button
-          onClick={() => {
-            window.open(
-              siteConfig.whatsappUrl,
-              "_blank",
-              "noopener,noreferrer",
-            );
-          }}
-          variant="primary"
-          size="medium"
-          loading={false}
-          behavior="ctaLift"
-          className="cursor-pointer"
+        <GlassButton
+          asChild
+          material="tinted"
+          size="lg"
+          className="bg-foreground text-background"
+          icon={<HugeiconsIcon icon={ArrowRight02Icon} />}
         >
-          <Button.Text>Book a Discovery Call</Button.Text>
-          <Button.Icon>
-            <HugeiconsIcon icon={ArrowRight02Icon} />
-          </Button.Icon>
-        </Button>
+          <a
+            href={siteConfig.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book a call
+          </a>
+        </GlassButton>
         <a
           href={`mailto:${siteConfig.email}`}
           className="font-mono text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
