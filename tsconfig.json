@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -30,5 +30,6 @@
     ".next/dev/types/**/*.ts",
     ".cloudflare/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  // Cloudflare's generated HTMLRewriter `Element` merges with the DOM `Element`.
+  "exclude": ["node_modules", ".cloudflare"]
 }

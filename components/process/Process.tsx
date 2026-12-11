@@ -18,7 +18,7 @@ const STEPS: StepDef[] = [
     code: "01",
     title: "Discovery",
     description:
-      "Goals, constraints, and who actually uses the thing — nailed down before I type `npm install`. Less guessing later.",
+      "I write down who uses it, what has to work offline, and what the first release includes. That list exists before `npm install`.",
     figure: Loupe,
     figureLabel: "A loupe over a blank ruled sheet. The pointer drags it across the page.",
   },
@@ -26,7 +26,7 @@ const STEPS: StepDef[] = [
     code: "02",
     title: "Design",
     description:
-      "Structure and screens that can grow with you. Good architecture beats a pretty mess that cracks under the first real feature.",
+      "Navigation, and the data each screen needs, so the second feature does not require tearing up the first.",
     figure: Exploded,
     figureLabel:
       "An app window in layers. Moving across opens the gap; moving down picks a layer.",
@@ -35,7 +35,7 @@ const STEPS: StepDef[] = [
     code: "03",
     title: "Build",
     description:
-      "React, React Native, Expo — the stack I live in. Reviews, tests where they matter, and I don't ship work I won't stand behind.",
+      "React, React Native, and Expo, in TypeScript. I read my own diffs, and I add tests where a silent failure would ship.",
     figure: Format,
     figureLabel:
       "A file of crooked lines. The pointer runs the formatter down it until the lines sit square.",
@@ -44,7 +44,7 @@ const STEPS: StepDef[] = [
     code: "04",
     title: "Ship",
     description:
-      "Release, handoff docs, and space to stabilize. If something breaks in prod, I'm in the thread — not ghosting.",
+      "A release, a short handoff, and time to watch it. If production breaks, I stay in the thread.",
     figure: Slow,
     figureLabel:
       "Crates riding a belt through a gate. Hovering slows the clock without stopping it.",
@@ -68,7 +68,7 @@ const TIMELINE_DATA: TimelineEntry[] = STEPS.map((step, index) => {
         />
         <p className="font-mono text-xs leading-none text-muted-foreground">
           <span className="text-foreground">{step.code}</span>
-          <span className="px-2 text-muted-foreground/50">—</span>
+          <span className="px-2 text-muted-foreground/50">·</span>
           <span>
             {n} of {total}
           </span>
@@ -98,8 +98,8 @@ const Process = () => {
           From discovery to ship
         </h2>
         <p className="mt-1 max-w-[52ch] font-sans text-sm leading-relaxed text-muted-foreground">
-          Four stages I actually stick to. You always know which leg of the trip
-          you&apos;re on.
+          Four stages. I name the one we are in, and discovery happens before I
+          install packages.
         </p>
       </div>
 

@@ -43,8 +43,8 @@ const Footer = () => {
             Sushank Gurung
           </p>
           <p className="font-mono text-xs leading-relaxed text-muted-foreground">
-            React and React Native development from Kathmandu. I work directly
-            with clients to ship products that last.
+            React and React Native from Kathmandu. Web apps, Expo apps, and
+            native modules when the JavaScript layer is not enough.
           </p>
           <a
             href={siteConfig.whatsappUrl}
