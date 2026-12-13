@@ -1,10 +1,4 @@
-import {
-  Geist,
-  JetBrains_Mono,
-  DM_Sans,
-  Comic_Neue,
-  Kosugi_Maru,
-} from "next/font/google";
+import { Geist, Kosugi_Maru } from "next/font/google";
 import type { Metadata } from "next";
 
 import { CatCursor } from "@/components/cursor/CatCursor";
@@ -62,22 +56,6 @@ const fontSans = Geist({
   variable: "--font-sans",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-});
-
-const comicNeue = Comic_Neue({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-comic",
-});
-
 const kosugiMaru = Kosugi_Maru({
   subsets: ["latin"],
   weight: "400",
@@ -96,9 +74,6 @@ export default function RootLayout({
       className={cn(
         "antialiased",
         fontSans.variable,
-        dmSans.variable,
-        jetbrainsMono.variable,
-        comicNeue.variable,
         kosugiMaru.variable,
       )}
     >

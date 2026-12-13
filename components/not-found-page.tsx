@@ -46,7 +46,7 @@ export default function NotFoundPage({
           Page not found
         </h1>
         <p className="mt-4 max-w-md text-base leading-relaxed text-[#A0A0A0] sm:text-lg">
-          This URL is not a page on the site. The link may be old.
+          This URL is not a page on the site. The work is on the homepage.
         </p>
 
         <div className="mt-10 w-full max-w-lg">

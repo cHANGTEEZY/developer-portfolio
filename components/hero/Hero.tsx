@@ -8,7 +8,6 @@ import {
   useRef,
   useState,
 } from "react"
-import { preload } from "react-dom"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import ComputerModal from "./ComputerModal"
 import { HeroLoader } from "./HeroLoader"
@@ -17,8 +16,6 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import * as THREE from "three"
 import type { Group } from "three"
 import type { PerspectiveCamera } from "three"
-import { OFFICE_SCENE_URL } from "@/lib/modelUrls"
-
 /** Extra Y rotation (rad) applied on scroll — model keeps its existing `rotation` pose at rest. */
 const SCROLL_Y_NUDGE = THREE.MathUtils.degToRad(14)
 const SCROLL_ROT_DAMP = 8.5
@@ -292,15 +289,14 @@ function HeroOrbit({ orbitAllowed }: { orbitAllowed: boolean }) {
   )
 }
 
-const Hero = () => {
+const Hero = ({ onReady }: { onReady?: () => void }) => {
   /** Touch-primary devices: keep page scroll; scroll still nudges the model via ScrollDrivenModel. */
   const [orbitAllowed, setOrbitAllowed] = useState(true)
   const [modelReady, setModelReady] = useState(false)
-  const handleModelReady = useCallback(() => setModelReady(true), [])
-
-  // Emits <link rel="preload"> in the SSR head so the model download starts
-  // alongside the JS bundles instead of after three.js has booted.
-  preload(OFFICE_SCENE_URL, { as: "fetch", crossOrigin: "anonymous" })
+  const handleModelReady = useCallback(() => {
+    setModelReady(true)
+    onReady?.()
+  }, [onReady])
 
   useEffect(() => {
     const mq = window.matchMedia("(pointer: coarse)")
@@ -311,7 +307,7 @@ const Hero = () => {
   }, [])
 
   return (
-    <div id="hero-stage" className="relative h-[min(80vh,900px)] w-full">
+    <div id="hero-stage" className="relative h-full w-full">
       <Canvas
         className="relative z-10"
         camera={{ position: [45, 14, 28], fov: 50 }}

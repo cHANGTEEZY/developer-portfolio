@@ -41,6 +41,4 @@ const ComputerModal = ({
   )
 }
 
-useGLTF.preload(OFFICE_SCENE_URL, USE_DRACO, USE_MESHOPT)
-
 export default ComputerModal

@@ -2,7 +2,7 @@ import About from "@/components/about/About";
 import { Experience } from "@/components/experience/Experience";
 import Navbar from "@/components/navbar/Navbar";
 import { LayoutWrapper } from "@/components/shell";
-import Hero from "@/components/hero/Hero";
+import { HeroCanvasGate } from "@/components/hero/HeroCanvasGate";
 import { HeroCopy } from "@/components/hero/HeroCopy";
 import Expertise from "@/components/expertise/Expertise";
 import Footer from "@/components/footer/Footer";
@@ -38,7 +38,7 @@ export default function HomePage() {
               padding="none"
               className="relative z-10 h-full min-w-0 lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl"
             >
-              <Hero />
+              <HeroCanvasGate />
             </LayoutWrapper>
             <div className="pointer-events-none absolute inset-0 z-20 bg-linear-to-r from-background via-background/85 to-transparent" />
             <LayoutWrapper
