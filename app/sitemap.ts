@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 
+import { projects } from "@/lib/projects"
 import { getSiteUrl } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,5 +9,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: base, lastModified, changeFrequency: "monthly", priority: 1 },
+    ...projects.map((project) => ({
+      url: `${base}/projects/${project.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: project.compact ? 0.6 : 0.8,
+    })),
   ]
 }
