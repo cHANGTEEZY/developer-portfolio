@@ -1,49 +1,39 @@
-import React from "react"
+import { SKILL_GROUPS } from "./data"
 import AppLogosCarousel from "./Carousel"
-import { EXPERTISE } from "./data"
 
 const Expertise = () => {
   return (
-    <section className="mb-10 border-b border-muted pb-10">
+    <section className="mb-10 border-b border-muted pb-10" aria-labelledby="skills-heading">
       <div className="flex flex-col items-center justify-center gap-2">
-        <span className="font-mono text-xs text-muted-foreground">
-          EXPERTISE
-        </span>
-        <h3 className="text-2xl font-bold sm:text-3xl">The stack I use</h3>
+        <span className="font-mono text-xs text-muted-foreground">SKILLS</span>
+        <h2 id="skills-heading" className="text-2xl font-bold sm:text-3xl">
+          The stack I can defend
+        </h2>
       </div>
 
       <AppLogosCarousel />
 
-      <div className="flex flex-col items-center justify-center space-y-10">
-        <p className="flex max-w-[500px] px-6 text-center font-sans text-sm leading-relaxed sm:px-0">
-          Mobile work is React Native and Expo. Builds go out through EAS. When
-          JavaScript cannot reach a device API, I drop into Swift, Kotlin,
-          Objective-C, or Java, including inside apps that already have a native
-          codebase.
-        </p>
-
-        <span className="font-mono text-xs text-muted-foreground">
-          Also in the work
-        </span>
-
-        <div className="flex max-w-[500px] flex-wrap items-center justify-center gap-2 px-3 sm:px-0">
-          {EXPERTISE.map((expertise, index) => (
-            <button
-              key={index}
-              className="rounded-full border border-gray-800 px-2 py-1 font-sans text-xs text-muted-foreground/80 transition-all duration-300 hover:scale-110"
-            >
-              {expertise}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-col items-center justify-center">
-          <span className="text-center font-mono text-sm text-muted-foreground">
-            If the job needs something that is not on this list, describe it.
-            Wallet passes, subscriptions, and local-first sync are already work
-            I take.
-          </span>
-        </div>
+      <div className="mx-auto grid max-w-3xl gap-8 px-6 sm:px-0">
+        {SKILL_GROUPS.map((group) => (
+          <div key={group.name}>
+            <h3 className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
+              {group.name}
+            </h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li
+                  key={item.name}
+                  className="rounded-full border border-border px-3 py-1 font-sans text-xs text-foreground"
+                >
+                  {item.name}
+                  {item.learning ? (
+                    <span className="ml-2 text-muted-foreground">learning</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   )
