@@ -1,4 +1,5 @@
 import About from "@/components/about/About";
+import { Experience } from "@/components/experience/Experience";
 import Navbar from "@/components/navbar/Navbar";
 import { LayoutWrapper } from "@/components/shell";
 import Hero from "@/components/hero/Hero";
@@ -53,6 +54,9 @@ export default function HomePage() {
         <LayoutWrapper maxWidth="sm" padding="none">
           <div className="mt-12">
             <About />
+          </div>
+          <div className="mt-32">
+            <Experience />
           </div>
           <div className="mt-32">
             <Services />
