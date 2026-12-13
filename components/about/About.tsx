@@ -3,6 +3,7 @@
 import Image from "next/image";
 
 import { HairlinePiece } from "@/components/hairline/HairlinePiece";
+import { GlassButton } from "@/components/liquid-glass";
 import { Keyboard } from "@/components/ui/hairline";
 import { siteConfig } from "@/lib/site";
 
@@ -30,8 +31,9 @@ const About = () => {
           Software engineer
         </h2>
         <p className="mx-auto mt-6 max-w-[36rem] font-sans text-lg leading-8 text-muted-foreground">
-          I&apos;m Sushank Gurung. I build the web side in React and the mobile
-          side in React Native and Expo, from Kathmandu.
+          I&apos;m Sushank Gurung, a full-stack engineer in Kathmandu. I take
+          a product from the screen someone uses through to the API behind it,
+          on the web and on the phone.
         </p>
         <p className="mt-6 font-mono text-xs text-muted-foreground">
           Kathmandu, Nepal
@@ -96,6 +98,12 @@ const About = () => {
           </li>
         ))}
       </ul>
+
+      <div className="mt-8 flex flex-wrap gap-2">
+        {/* TODO: add public/resume.pdf. The file is not in the repo yet. */}
+        <GlassButton asChild size="sm"><a href="/resume.pdf">Download resume</a></GlassButton>
+        <GlassButton asChild size="sm"><a href={siteConfig.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a></GlassButton>
+      </div>
     </article>
   );
 };

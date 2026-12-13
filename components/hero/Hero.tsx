@@ -10,7 +10,6 @@ import {
 } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import ComputerModal from "./ComputerModal"
-import { HeroLoader } from "./HeroLoader"
 import { OrbitControls } from "@react-three/drei"
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib"
 import * as THREE from "three"
@@ -292,9 +291,7 @@ function HeroOrbit({ orbitAllowed }: { orbitAllowed: boolean }) {
 const Hero = ({ onReady }: { onReady?: () => void }) => {
   /** Touch-primary devices: keep page scroll; scroll still nudges the model via ScrollDrivenModel. */
   const [orbitAllowed, setOrbitAllowed] = useState(true)
-  const [modelReady, setModelReady] = useState(false)
   const handleModelReady = useCallback(() => {
-    setModelReady(true)
     onReady?.()
   }, [onReady])
 
@@ -329,7 +326,6 @@ const Hero = ({ onReady }: { onReady?: () => void }) => {
         </Suspense>
         <HeroOrbit orbitAllowed={orbitAllowed} />
       </Canvas>
-      <HeroLoader visible={!modelReady} />
     </div>
   )
 }
