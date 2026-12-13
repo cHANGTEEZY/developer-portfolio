@@ -1,5 +1,6 @@
 import type { ComponentType } from "react"
 import type { HairlineProps } from "@lucasmarkes/hairline/react"
+import Link from "next/link"
 
 import { HairlinePiece } from "@/components/hairline/HairlinePiece"
 import { Exploded, Format, Loupe, Slow } from "@/components/ui/hairline"
@@ -100,6 +101,18 @@ const Process = () => {
         <p className="mt-1 max-w-[52ch] font-sans text-sm leading-relaxed text-muted-foreground">
           Four stages. I name the one we are in, and discovery happens before I
           install packages.
+        </p>
+        <p className="mt-4 max-w-[62ch] font-sans text-sm leading-relaxed text-muted-foreground">
+          When agents write code, the spec and the playbook come first.
+          AGENTS.md holds the rules. Agents run in parallel, I review every
+          diff, and tests pass before I merge.{" "}
+          <Link
+            href="/projects/trailnav-nepal"
+            className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            TrailNav
+          </Link>{" "}
+          is where I used that workflow.
         </p>
       </div>
 
