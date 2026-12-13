@@ -16,31 +16,16 @@ export function HeroCanvasGate() {
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
     if (motion.matches) return
-
-    let cancelled = false
-    const start = () => {
-      if (cancelled) return
-      cancelled = true
-      setShow(true)
-      window.removeEventListener("pointerdown", start)
-      window.removeEventListener("keydown", start)
-      window.removeEventListener("scroll", start)
-    }
-    // The desk bundle is large. The still is enough for the first view.
-    // A gesture starts the scene sooner. The timer covers a visitor who only reads.
-    window.addEventListener("pointerdown", start, { once: true })
-    window.addEventListener("keydown", start, { once: true })
-    const idle = window.setTimeout(start, 25000)
-    return () => {
-      cancelled = true
-      window.clearTimeout(idle)
-      window.removeEventListener("pointerdown", start)
-      window.removeEventListener("keydown", start)
-    }
+    setShow(true)
   }, [])
 
   return (
-    <div className="absolute inset-0">
+    <div
+      className="absolute inset-0 select-none"
+      onPointerDown={(event) => {
+        if (event.pointerType === "mouse") event.preventDefault()
+      }}
+    >
       <Image
         src="/desk-poster.webp"
         alt=""

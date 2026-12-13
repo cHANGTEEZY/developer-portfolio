@@ -304,9 +304,9 @@ const Hero = ({ onReady }: { onReady?: () => void }) => {
   }, [])
 
   return (
-    <div id="hero-stage" className="relative h-full w-full">
+    <div id="hero-stage" className="relative h-full w-full select-none">
       <Canvas
-        className="relative z-10"
+        className="relative z-10 select-none"
         camera={{ position: [45, 14, 28], fov: 50 }}
         dpr={[1, 1.75]}
         gl={{

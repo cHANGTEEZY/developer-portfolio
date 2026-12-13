@@ -11,7 +11,7 @@ export type SkillGroup = {
 // TODO: Confirm with a real example before putting these back on the page:
 // Objective-C, Swift, Java, Kotlin native modules, brownfield integrations,
 // AR, Web3, Apple Wallet, Google Wallet, in-app purchases, subscriptions,
-// custom SDKs, AWS.
+// custom SDKs.
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
@@ -20,7 +20,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: "TypeScript" },
       { name: "JavaScript" },
       { name: "SQL" },
-      { name: "Go", learning: true },
+      { name: "Go" },
     ],
   },
   {
