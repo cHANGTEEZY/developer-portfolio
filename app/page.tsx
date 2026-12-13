@@ -2,6 +2,7 @@ import About from "@/components/about/About";
 import Navbar from "@/components/navbar/Navbar";
 import { LayoutWrapper } from "@/components/shell";
 import Hero from "@/components/hero/Hero";
+import { HeroCopy } from "@/components/hero/HeroCopy";
 import Expertise from "@/components/expertise/Expertise";
 import Footer from "@/components/footer/Footer";
 import Work from "@/components/work/Work";
@@ -36,6 +37,16 @@ export default function HomePage() {
               className="relative z-10 h-full min-w-0 lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl"
             >
               <Hero />
+            </LayoutWrapper>
+            <div className="pointer-events-none absolute inset-0 z-20 bg-linear-to-r from-background via-background/85 to-transparent" />
+            <LayoutWrapper
+              maxWidth="sm"
+              padding="none"
+              className="pointer-events-none absolute inset-0 z-30 flex items-end lg:max-w-5xl xl:max-w-6xl 2xl:max-w-7xl sm:items-center"
+            >
+              <div className="pointer-events-auto w-full max-w-xl px-6 pb-8 sm:px-0 sm:pb-0">
+                <HeroCopy />
+              </div>
             </LayoutWrapper>
           </div>
         </LayoutWrapper>

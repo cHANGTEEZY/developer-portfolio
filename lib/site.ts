@@ -13,21 +13,28 @@ export function getSiteUrl(): string {
 
 export const siteConfig = {
   name: "Sushank Gurung",
+  title: "Sushank Gurung · Software Engineer (Full-Stack & Mobile)",
+  jobTitle: "Software Engineer",
   email: "sushankgurung2002@gmail.com",
   /** Nepal mobile number, as dialed locally. */
   phone: "9841957899",
   phoneE164: "+9779841957899",
   whatsappUrl: "https://wa.me/9779841957899",
+  githubUrl: "https://github.com/cHANGTEEZY",
+  linkedinUrl: "https://www.linkedin.com/in/sushank-gurung/",
   description:
-    "React and React Native developer in Kathmandu. I ship web apps and Expo apps in TypeScript, including offline field tools and store releases.",
+    "Full-stack and mobile software engineer in Kathmandu. About 3 years building React, React Native (Expo), TypeScript, and Node/Hono products.",
   keywords: [
-    "React developer",
+    "Software Engineer",
+    "Full-Stack",
+    "React",
     "React Native",
     "Expo",
+    "TypeScript",
+    "Node.js",
+    "Hono",
     "Kathmandu",
     "Sushank Gurung",
-    "web development",
-    "mobile app development",
   ],
   creator: "Sushank Gurung",
   authors: [
@@ -65,7 +72,7 @@ export function siteJsonLd() {
         name: siteConfig.name,
         email: siteConfig.email,
         telephone: siteConfig.phoneE164,
-        jobTitle: "React and React Native Developer",
+        jobTitle: siteConfig.jobTitle,
         description: siteConfig.description,
         url,
         image: imageUrl,
