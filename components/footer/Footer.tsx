@@ -4,7 +4,6 @@ import { IsoCube } from "@/components/overflow/icons";
 import { siteConfig } from "@/lib/site";
 
 import {
-  ArrowUpRight01Icon,
   Github01Icon,
   Linkedin01Icon,
   NewTwitterEllipseIcon,
@@ -43,22 +42,9 @@ const Footer = () => {
             Sushank Gurung
           </p>
           <p className="font-mono text-xs leading-relaxed text-muted-foreground">
-            React and React Native from Kathmandu. Web apps, Expo apps, and
-            native modules when the JavaScript layer is not enough.
+            Software engineer in Kathmandu. React, Expo, TypeScript, and Node
+            or Hono. Open to full-time roles, remote or here.
           </p>
-          <a
-            href={siteConfig.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex w-fit items-center gap-1 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Let&apos;s talk
-            <HugeiconsIcon
-              icon={ArrowUpRight01Icon}
-              size={14}
-              className="transition-transform group-hover:translate-x-px group-hover:-translate-y-px"
-            />
-          </a>
         </div>
 
         <div className="flex flex-col gap-8 sm:flex-row sm:gap-14">
@@ -68,9 +54,17 @@ const Footer = () => {
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="block font-mono text-sm text-foreground/90 underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+              className="block font-mono text-sm text-foreground/90 underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               {siteConfig.email}
+            </a>
+            <a
+              href={siteConfig.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block font-mono text-sm text-foreground/90 underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              WhatsApp
             </a>
           </div>
 
