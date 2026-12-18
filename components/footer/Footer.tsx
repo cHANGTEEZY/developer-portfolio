@@ -1,32 +1,6 @@
-import Link from "next/link";
-
+import { SocialLinks } from "@/components/footer/SocialLinks";
 import { IsoCube } from "@/components/overflow/icons";
 import { siteConfig } from "@/lib/site";
-
-import {
-  Github01Icon,
-  Linkedin01Icon,
-  NewTwitterEllipseIcon,
-} from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from "@hugeicons/react";
-
-const social = [
-  {
-    href: "https://github.com/cHANGTEEZY",
-    label: "Sushank Gurung on GitHub",
-    icon: Github01Icon,
-  },
-  {
-    href: "https://www.linkedin.com/in/sushank-gurung/",
-    label: "Sushank Gurung on LinkedIn",
-    icon: Linkedin01Icon,
-  },
-  {
-    href: "https://x.com/SushankGurung",
-    label: "Sushank Gurung on X",
-    icon: NewTwitterEllipseIcon,
-  },
-] as const;
 
 const Footer = () => {
   // Module scope runs before the Worker has a clock, so Date there is 1970.
@@ -42,8 +16,8 @@ const Footer = () => {
             Sushank Gurung
           </p>
           <p className="font-mono text-xs leading-relaxed text-muted-foreground">
-            Software engineer in Kathmandu. React, Expo, TypeScript, and Node
-            or Hono. Open to full-time roles, remote or here.
+            Software engineer in Kathmandu. React, Expo, TypeScript, and Node or
+            Hono. Open to full-time roles, remote or here.
           </p>
         </div>
 
@@ -72,21 +46,7 @@ const Footer = () => {
             <p className="font-mono text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
               Social
             </p>
-            <ul className="flex flex-wrap gap-2">
-              {social.map(({ href, label, icon }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex size-10 items-center justify-center rounded-xl border border-border bg-background/60 text-foreground/80 transition-colors hover:border-primary/40 hover:bg-muted/50 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-                  >
-                    <HugeiconsIcon icon={icon} size={18} strokeWidth={1.75} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks />
           </div>
         </div>
       </div>

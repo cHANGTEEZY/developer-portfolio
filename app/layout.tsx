@@ -1,7 +1,7 @@
 import { Geist, Kosugi_Maru } from "next/font/google";
 import type { Metadata } from "next";
 
-import { CatCursor } from "@/components/cursor/CatCursor";
+import { ExternalLinkConfirm } from "@/components/external-link/ExternalLinkConfirm";
 import JsonLd from "@/components/seo/JsonLd";
 import { ThemeProvider } from "@/components/theme-provider";
 import { getSiteUrl, siteConfig } from "@/lib/site";
@@ -79,8 +79,10 @@ export default function RootLayout({
     >
       <body className={cn(fontSans.className, "font-maru")}>
         <JsonLd />
-        <ThemeProvider>{children}</ThemeProvider>
-        <CatCursor />
+        <ThemeProvider>
+          {children}
+          <ExternalLinkConfirm />
+        </ThemeProvider>
       </body>
     </html>
   );

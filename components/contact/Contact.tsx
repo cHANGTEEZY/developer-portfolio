@@ -1,3 +1,6 @@
+"use client"
+
+import { GlassButton } from "@/components/liquid-glass"
 import { siteConfig } from "@/lib/site"
 
 const links = [
@@ -25,15 +28,16 @@ const Contact = () => {
       <ul className="mt-8 flex flex-wrap items-center justify-center gap-3">
         {links.map((link) => (
           <li key={link.label}>
-            <a
-              href={link.href}
-              {...(link.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-              className="inline-flex rounded-full border border-border px-4 py-2 font-mono text-xs text-foreground transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              {link.label}
-            </a>
+            <GlassButton asChild size="md">
+              <a
+                href={link.href}
+                {...(link.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                {link.label}
+              </a>
+            </GlassButton>
           </li>
         ))}
       </ul>
