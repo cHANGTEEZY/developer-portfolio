@@ -21,7 +21,6 @@ function SvgMark({
 }) {
   return (
     <svg
-      role="img"
       aria-hidden
       viewBox={viewBox}
       xmlns="http://www.w3.org/2000/svg"
@@ -162,6 +161,8 @@ function AwsLogo() {
   )
 }
 
+export { ExpoLogo, HonoLogo, NextLogo, PostgresLogo, ReactLogo }
+
 const items = [
   {
     title: "TypeScript",
@@ -174,8 +175,16 @@ const items = [
   { title: "Expo", href: "https://expo.dev", Logo: ExpoLogo },
   { title: "Node.js", href: "https://nodejs.org", Logo: NodeLogo },
   { title: "Hono", href: "https://hono.dev", Logo: HonoLogo },
-  { title: "PostgreSQL", href: "https://www.postgresql.org", Logo: PostgresLogo },
-  { title: "Cloudflare", href: "https://www.cloudflare.com", Logo: CloudflareLogo },
+  {
+    title: "PostgreSQL",
+    href: "https://www.postgresql.org",
+    Logo: PostgresLogo,
+  },
+  {
+    title: "Cloudflare",
+    href: "https://www.cloudflare.com",
+    Logo: CloudflareLogo,
+  },
   { title: "AWS", href: "https://aws.amazon.com", Logo: AwsLogo },
   { title: "GitHub", href: "https://github.com", Logo: GitHubLogo },
   { title: "Vercel", href: "https://vercel.com", Logo: VercelLogo },

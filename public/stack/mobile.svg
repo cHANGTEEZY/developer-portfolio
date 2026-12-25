@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="980" viewBox="0 0 240 490">
+  <defs>
+    <linearGradient id="sky" x1="0" x2=".9" y2="1">
+      <stop stop-color="#052083"/>
+      <stop offset=".52" stop-color="#006afa"/>
+      <stop offset="1" stop-color="#0633ac"/>
+    </linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" stroke="#bbf3ff" stroke-opacity=".45" fill="none" stroke-width="1.1"/>
+    </pattern>
+    <clipPath id="screen"><rect width="240" height="490" rx="31"/></clipPath>
+    <path id="ridge" d="M-20 0C-48-50 15-80 95-65S137 25 212 25S263 90 242 124S165 161 123 98S-36 85-20 0Z"/>
+    <g id="terrain" stroke="#a7f5ff" stroke-width="1.1" fill="none">
+      <use href="#ridge"/>
+      <use href="#ridge" transform="translate(10 6) scale(.91)"/>
+      <use href="#ridge" transform="translate(20 12) scale(.82)"/>
+      <use href="#ridge" transform="translate(30 18) scale(.73)"/>
+      <use href="#ridge" transform="translate(40 24) scale(.64)"/>
+      <use href="#ridge" transform="translate(50 30) scale(.55)"/>
+      <use href="#ridge" transform="translate(60 36) scale(.46)"/>
+      <use href="#ridge" transform="translate(70 42) scale(.37)"/>
+    </g>
+  </defs>
+  <g clip-path="url(#screen)">
+    <rect width="240" height="490" fill="url(#sky)"/>
+    <rect width="240" height="490" fill="url(#grid)"/>
+    <g opacity=".6">
+      <use href="#terrain" transform="translate(58 12) rotate(-6)"/>
+      <use href="#terrain" transform="translate(45 298) rotate(148)"/>
+      <use href="#terrain" transform="translate(102 388) rotate(-55)"/>
+      <use href="#terrain" transform="translate(-122 441) rotate(-26)"/>
+    </g>
+    <path d="M53 375L94 323Q101 316 94 307L64 267Q57 257 67 249L155 193Q166 186 154 176L119 154Q114 148 121 141L164 107" stroke="white" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <circle cx="164" cy="107" r="21" fill="white" fill-opacity=".25"/>
+    <circle cx="164" cy="107" r="10" fill="#1170ff" stroke="white" stroke-width="5"/>
+    <circle cx="53" cy="375" r="37" fill="white" fill-opacity=".24" stroke="#fff" stroke-width="1.3"/>
+    <path d="M54 353L68 392L53 384L37 391Z" fill="white" transform="rotate(35 53 375)"/>
+    <rect x="86" y="12" width="68" height="16" rx="8" fill="#050714"/>
+    <rect x="78" y="474" width="84" height="4" rx="2" fill="white"/>
+    <g stroke="white" fill="none" stroke-linecap="round" stroke-width="3">
+      <path d="M24 23v-4M30 23v-7M36 23V13"/>
+      <rect x="195" y="15" width="18" height="8" rx="2"/>
+    </g>
+  </g>
+</svg>

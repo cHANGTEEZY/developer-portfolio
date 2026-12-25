@@ -1,66 +1,50 @@
-import { SocialLinks } from "@/components/footer/SocialLinks";
-import { IsoCube } from "@/components/overflow/icons";
-import { siteConfig } from "@/lib/site";
+import { ArrowUp, ArrowUpRight, MapPin } from "lucide-react"
 
-const Footer = () => {
-  // Module scope runs before the Worker has a clock, so Date there is 1970.
-  // eslint-disable-next-line react/purity -- must run during the request
-  const year = new Date().getFullYear();
+import { SocialLinks } from "@/components/footer/SocialLinks"
+import { siteConfig } from "@/lib/site"
+import { Wordmark } from "./Wordmark"
+
+export default function Footer() {
+  // The Worker clock only starts when the request arrives.
+  // oxlint-disable-next-line react/purity -- determine the year at request time
+  const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-muted px-5 py-10 md:px-2 md:pt-12 md:pb-12">
-      <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-12">
-        <div className="max-w-sm space-y-3">
-          <p className="font-maru flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
-            <IsoCube className="h-9 w-9" decorative />
-            Sushank Gurung
+    <footer className="mx-auto mt-10 max-w-7xl px-2 pb-16 font-sans sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-9">
+        <div className="min-w-0">
+          <p className="mb-2 flex items-center gap-2 font-mono text-xs text-muted-foreground">
+            <span className="size-2 rounded-full bg-blue-500" aria-hidden />
+            Open to full-time roles
           </p>
-          <p className="font-mono text-xs leading-relaxed text-muted-foreground">
-            Software engineer in Kathmandu. React, Expo, TypeScript, and Node or
-            Hono. Open to full-time roles, remote or here.
-          </p>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="inline-flex max-w-full items-center gap-2 rounded-sm text-base font-medium tracking-tight hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-xl"
+          >
+            <span className="wrap-anywhere">{siteConfig.email}</span>
+            <ArrowUpRight size={18} className="shrink-0" aria-hidden />
+          </a>
         </div>
-
-        <div className="flex flex-col gap-8 sm:flex-row sm:gap-14">
-          <div className="space-y-3">
-            <p className="font-mono text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
-              Connect
-            </p>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="block font-mono text-sm text-foreground/90 underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              {siteConfig.email}
-            </a>
-            <a
-              href={siteConfig.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block font-mono text-sm text-foreground/90 underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              WhatsApp
-            </a>
-          </div>
-
-          <div className="space-y-3">
-            <p className="font-mono text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
-              Social
-            </p>
-            <SocialLinks />
-          </div>
-        </div>
+        <SocialLinks />
       </div>
 
-      <div className="mt-10 flex flex-col gap-3 border-t border-muted pt-8 md:flex-row md:items-center md:justify-between md:gap-4">
-        <p className="font-mono text-xs text-muted-foreground">
-          © {year} Sushank Gurung. All rights reserved.
-        </p>
-        <p className="font-mono text-xs text-muted-foreground">
+      <Wordmark />
+
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-border pt-5 font-mono text-xs text-muted-foreground">
+        <span>
+          © {year} {siteConfig.name}
+        </span>
+        <span className="order-last flex items-center gap-1.5 max-sm:basis-full sm:order-none">
+          <MapPin size={14} aria-hidden />
           Kathmandu, Nepal · UTC+5:45
-        </p>
+        </span>
+        <a
+          href="#top"
+          className="inline-flex items-center gap-2 rounded-sm py-2 text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          Back to top <ArrowUp size={15} aria-hidden />
+        </a>
       </div>
     </footer>
-  );
-};
-
-export default Footer;
+  )
+}
