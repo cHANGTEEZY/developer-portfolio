@@ -10,21 +10,15 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mx-auto mt-10 max-w-7xl px-2 pb-16 font-sans sm:px-8">
+    <footer className="mx-auto mt-10 w-full max-w-[110rem] px-4 pb-16 font-sans sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-9">
-        <div className="min-w-0">
-          <p className="mb-2 flex items-center gap-2 font-mono text-xs text-muted-foreground">
-            <span className="size-2 rounded-full bg-blue-500" aria-hidden />
-            Open to full-time roles
-          </p>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="inline-flex max-w-full items-center gap-2 rounded-sm text-base font-medium tracking-tight hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-xl"
-          >
-            <span className="wrap-anywhere">{siteConfig.email}</span>
-            <ArrowUpRight size={18} className="shrink-0" aria-hidden />
-          </a>
-        </div>
+        <a
+          href={`mailto:${siteConfig.email}`}
+          className="inline-flex max-w-full min-w-0 items-center gap-2 rounded-sm text-base font-medium tracking-tight hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-xl"
+        >
+          <span className="wrap-anywhere">{siteConfig.email}</span>
+          <ArrowUpRight size={18} className="shrink-0" aria-hidden />
+        </a>
         <SocialLinks />
       </div>
 
