@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="528" viewBox="0 0 360 264">
+  <defs>
+    <linearGradient id="frame" x2=".7" y2="1">
+      <stop stop-color="#363a43"/>
+      <stop offset=".8" stop-color="#14151a"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" x2="0" y2="1">
+      <stop stop-color="#008cff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#006ffa" stop-opacity=".1"/>
+    </linearGradient>
+    <path id="graph" d="M102 171L128 151L148 161L184 124L213 143L234 130L250 135L282 97L306 104L335 78"/>
+  </defs>
+  <rect x="1" y="1" width="358" height="262" rx="16" fill="url(#frame)" stroke="#93949b" stroke-width="2"/>
+  <g fill="#b5b7bc">
+    <circle cx="19" cy="20" r="4"/><circle cx="32" cy="20" r="4"/><circle cx="45" cy="20" r="4"/>
+  </g>
+  <g fill="none" stroke="#4e5058" stroke-width="2">
+    <path d="M2 40H358M82 40V262"/>
+    <rect x="101" y="62" width="235" height="128" rx="8" fill="#161920"/>
+    <path d="M101 94H336M101 126H336M101 158H336M159 62V190M217 62V190M275 62V190" stroke-opacity=".6"/>
+  </g>
+  <path d="M102 171L128 151L148 161L184 124L213 143L234 130L250 135L282 97L306 104L335 78V189H102Z" fill="url(#area)"/>
+  <use href="#graph" fill="none" stroke="#45baff" stroke-linejoin="round" stroke-width="5"/>
+  <circle cx="282" cy="97" r="7" fill="#1381ff" stroke="white" stroke-width="3"/>
+  <g fill="#60636d">
+    <rect x="112" y="14" width="140" height="12" rx="6"/>
+    <rect x="14" y="63" width="54" height="10" rx="4" fill="#0577ff"/>
+    <rect x="14" y="89" width="42" height="7" rx="3"/>
+    <rect x="14" y="111" width="53" height="7" rx="3"/>
+    <rect x="14" y="133" width="37" height="7" rx="3"/>
+    <rect x="102" y="211" width="96" height="8" rx="4" fill="#c1c2ca"/>
+    <rect x="102" y="232" width="165" height="6" rx="3"/>
+    <rect x="278" y="209" width="58" height="28" rx="6" fill="#066afa"/>
+  </g>
+</svg>

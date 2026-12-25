@@ -1,20 +1,20 @@
-import About from "@/components/about/About";
-import { Experience } from "@/components/experience/Experience";
-import Navbar from "@/components/navbar/Navbar";
-import { LayoutWrapper } from "@/components/shell";
-import { HeroCanvasGate } from "@/components/hero/HeroCanvasGate";
-import Expertise from "@/components/expertise/Expertise";
-import Footer from "@/components/footer/Footer";
-import Work from "@/components/work/Work";
-import Services from "@/components/services/Services";
-import DarkModeToggle from "@/components/DarkModeToggle";
-import Process from "@/components/process/Process";
-import Contact from "@/components/contact/Contact";
+import About from "@/components/about/About"
+import { Experience } from "@/components/experience/Experience"
+import Navbar from "@/components/navbar/Navbar"
+import { LayoutWrapper } from "@/components/shell"
+import { HeroCanvasGate } from "@/components/hero/HeroCanvasGate"
+import Expertise from "@/components/expertise/Expertise"
+import Footer from "@/components/footer/Footer"
+import Work from "@/components/work/Work"
+import Services from "@/components/services/Services"
+import DarkModeToggle from "@/components/DarkModeToggle"
+import Process from "@/components/process/Process"
+import Contact from "@/components/contact/Contact"
 
 export default function HomePage() {
   return (
     <>
-      <main className="flex flex-1 flex-col">
+      <main id="top" className="flex flex-1 flex-col">
         <h1 className="sr-only">Full-stack and mobile software engineer</h1>
         <LayoutWrapper maxWidth="sm" padding="none">
           <Navbar />
@@ -55,9 +55,15 @@ export default function HomePage() {
           <div className="mt-32">
             <Process />
           </div>
-          <div className="mt-32">
-            <Expertise />
-          </div>
+        </LayoutWrapper>
+        <LayoutWrapper
+          maxWidth="lg"
+          padding="none"
+          className="mt-32 px-4 sm:px-6"
+        >
+          <Expertise />
+        </LayoutWrapper>
+        <LayoutWrapper maxWidth="sm" padding="none">
           <div className="mt-32">
             <Contact />
           </div>
@@ -66,13 +72,11 @@ export default function HomePage() {
       <LayoutWrapper maxWidth="full" padding="tight" className="bg-muted/30">
         <div className="rounded-3xl">
           <Work />
-          <LayoutWrapper maxWidth="sm" padding="none">
-            <Footer />
-          </LayoutWrapper>
+          <Footer />
         </div>
       </LayoutWrapper>
 
       <DarkModeToggle />
     </>
-  );
+  )
 }

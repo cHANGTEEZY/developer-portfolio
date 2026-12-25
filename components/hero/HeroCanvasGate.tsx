@@ -2,22 +2,17 @@
 
 import dynamic from "next/dynamic"
 import Image from "next/image"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useState } from "react"
 
+import { useSceneEnabled } from "@/components/scene/useSceneEnabled"
 import { cn } from "@/lib/utils"
 
 const Hero = dynamic(() => import("./Hero"), { ssr: false })
 
 export function HeroCanvasGate() {
-  const [show, setShow] = useState(false)
+  const show = useSceneEnabled()
   const [ready, setReady] = useState(false)
   const markReady = useCallback(() => setReady(true), [])
-
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    if (motion.matches) return
-    setShow(true)
-  }, [])
 
   return (
     <div
@@ -35,7 +30,7 @@ export function HeroCanvasGate() {
         sizes="(min-width: 1280px) 80rem, 100vw"
         className={cn(
           "pointer-events-none object-contain object-center transition-opacity duration-500",
-          ready && "opacity-0"
+          show && ready && "opacity-0"
         )}
       />
       {show ? <Hero onReady={markReady} /> : null}

@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react"
+import { useInView } from "motion/react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import ComputerModal from "./ComputerModal"
 import { OrbitControls } from "@react-three/drei"
@@ -289,6 +290,8 @@ function HeroOrbit({ orbitAllowed }: { orbitAllowed: boolean }) {
 }
 
 const Hero = ({ onReady }: { onReady?: () => void }) => {
+  const stage = useRef<HTMLDivElement>(null)
+  const visible = useInView(stage, { margin: "100px" })
   /** Touch-primary devices: keep page scroll; scroll still nudges the model via ScrollDrivenModel. */
   const [orbitAllowed, setOrbitAllowed] = useState(true)
   const handleModelReady = useCallback(() => {
@@ -304,8 +307,13 @@ const Hero = ({ onReady }: { onReady?: () => void }) => {
   }, [])
 
   return (
-    <div id="hero-stage" className="relative h-full w-full select-none">
+    <div
+      ref={stage}
+      id="hero-stage"
+      className="relative h-full w-full select-none"
+    >
       <Canvas
+        frameloop={visible ? "always" : "demand"}
         className="relative z-10 select-none"
         camera={{ position: [45, 14, 28], fov: 50 }}
         dpr={[1, 1.75]}
