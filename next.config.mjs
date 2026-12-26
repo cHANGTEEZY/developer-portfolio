@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  htmlLimitedBots: /.*/,
   reactStrictMode: false,
   experimental: {
     agentUpgrade: "security",

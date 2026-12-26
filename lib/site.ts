@@ -13,7 +13,8 @@ export function getSiteUrl(): string {
 
 export const siteConfig = {
   name: "Sushank Gurung",
-  title: "Sushank Gurung · Software Engineer (Full-Stack & Mobile)",
+  title:
+    "Sushank Gurung · Full-Stack & Mobile Software Engineer (React, React Native, TypeScript)",
   jobTitle: "Software Engineer",
   email: "sushankgurung2002@gmail.com",
   /** Nepal mobile number, as dialed locally. */
@@ -23,18 +24,33 @@ export const siteConfig = {
   githubUrl: "https://github.com/cHANGTEEZY",
   linkedinUrl: "https://www.linkedin.com/in/sushank-gurung/",
   description:
-    "Full-stack and mobile software engineer in Kathmandu. About 3 years building React, React Native (Expo), TypeScript, and Node/Hono products.",
+    "Sushank Gurung is a full-stack web and mobile engineer in Kathmandu with about 3 years building React, Next.js, React Native (Expo), and Node/Hono apps.",
   keywords: [
-    "Software Engineer",
-    "Full-Stack",
+    "Sushank Gurung",
+    "Full-Stack Developer Nepal",
+    "React Native Developer",
+    "Expo",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "Hono",
+    "PostgreSQL",
+    "Kathmandu",
+    "Lalitpur",
+  ],
+  knowsAbout: [
     "React",
+    "Next.js",
     "React Native",
     "Expo",
     "TypeScript",
     "Node.js",
     "Hono",
-    "Kathmandu",
-    "Sushank Gurung",
+    "Bun",
+    "PostgreSQL",
+    "PostGIS",
+    "Docker",
+    "Cloudflare Workers",
   ],
   creator: "Sushank Gurung",
   authors: [
@@ -71,11 +87,11 @@ export function siteJsonLd() {
         "@id": personUrl,
         name: siteConfig.name,
         email: siteConfig.email,
-        telephone: siteConfig.phoneE164,
         jobTitle: siteConfig.jobTitle,
         description: siteConfig.description,
         url,
         image: imageUrl,
+        knowsAbout: [...siteConfig.knowsAbout],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Kathmandu",

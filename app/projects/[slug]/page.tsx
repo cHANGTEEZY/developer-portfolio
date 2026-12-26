@@ -6,6 +6,7 @@ import type { ReactNode } from "react"
 
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram"
 import { CaseStudyToc, type TocItem } from "@/components/projects/CaseStudyToc"
+import JsonLd from "@/components/seo/JsonLd"
 import { LayoutWrapper } from "@/components/shell"
 import {
   getProject,
@@ -13,6 +14,7 @@ import {
   type CodeSnippet,
   type Project,
 } from "@/lib/projects"
+import { getSiteUrl } from "@/lib/site"
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -29,23 +31,29 @@ export async function generateMetadata({
   const project = getProject(slug)
   if (!project) return { title: "Project" }
 
+  const pageUrl = `${getSiteUrl()}/projects/${project.slug}`
+  const description = project.seoDescription ?? project.summary
+
   return {
-    title: project.title,
-    description: project.summary,
+    title: project.seoTitle ?? project.title,
+    description,
+    alternates: { canonical: pageUrl },
     openGraph: {
-      title: project.title,
-      description: project.summary,
+      type: "article",
+      url: pageUrl,
+      title: project.seoTitle ?? project.title,
+      description,
       images: [
         {
           url: `/og/${project.slug}.png`,
-          alt: project.title,
+          alt: `${project.title} case study`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: project.title,
-      description: project.summary,
+      title: project.seoTitle ?? project.title,
+      description,
       images: [`/og/${project.slug}.png`],
     },
   }
@@ -167,6 +175,38 @@ export default async function ProjectPage({ params }: PageProps) {
 
   const toc = tocFor(project)
   const showToc = toc.length > 3
+  const pageUrl = `${getSiteUrl()}/projects/${project.slug}`
+  const description = project.seoDescription ?? project.summary
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        name: project.title,
+        description,
+        url: pageUrl,
+        image: `${getSiteUrl()}/og/${project.slug}.png`,
+        author: { "@id": `${getSiteUrl()}#person` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: getSiteUrl(),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: project.title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
+  }
 
   const facts: { label: string; value: string }[] = [
     { label: "Role", value: project.role },
@@ -181,6 +221,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
   return (
     <LayoutWrapper maxWidth="lg" padding="none">
+      <JsonLd data={projectJsonLd} />
       <div
         className={
           showToc
@@ -200,7 +241,7 @@ export default async function ProjectPage({ params }: PageProps) {
             {project.image ? (
               <Image
                 src={project.image}
-                alt=""
+                alt={`${project.title} logo`}
                 className="mb-6 h-12 w-auto max-w-40 object-contain"
               />
             ) : null}
