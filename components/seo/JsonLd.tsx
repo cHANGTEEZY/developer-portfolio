@@ -1,11 +1,11 @@
 import { siteJsonLd } from "@/lib/site"
 
-export default function JsonLd() {
-  const data = siteJsonLd()
+export default function JsonLd({ data }: { data?: unknown }) {
+  const payload = data ?? siteJsonLd()
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(payload) }}
     />
   )
 }

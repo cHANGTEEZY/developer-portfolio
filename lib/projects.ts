@@ -67,6 +67,10 @@ export type Project = {
   title: string
   /** One line. Used on cards, in the hero, and in metadata. */
   summary: string
+  /** Search title for the case study page. */
+  seoTitle: string
+  /** Search description for the case study page. */
+  seoDescription: string
   /** Client work, freelance, personal, and so on. */
   type: string
   /** Short role for the at-a-glance panel. */
@@ -156,6 +160,9 @@ export const projects: Project[] = [
     title: "Mr. Valuator",
     summary:
       "Freelance web dashboard, freelancer portal, and Expo field app for site capture.",
+    seoTitle: "Mr. Valuator Case Study · Offline-First Expo & React App",
+    seoDescription:
+      "Offline-first Expo field app with SQLite and MapLibre, plus a Refine freelancer portal and web dashboard for property valuers across Nepal.",
     type: "Freelance client project",
     role: "Freelance developer. Field app, web dashboard, and freelancer portal.",
     status: "Live on the App Store",
@@ -420,6 +427,9 @@ const DHUR_PER_BIGHA = 400`,
     title: "TrailNav Nepal",
     summary:
       "Expo app and Hono API for geospatial trail data, built with parallel coding agents.",
+    seoTitle: "TrailNav Nepal Case Study · PostGIS, Hono & Expo App",
+    seoDescription:
+      "Expo trekking app and geospatial REST API for Nepal trails, built with MapLibre, Bun, Hono, PostGIS, and Cloudflare R2. The API is built and tested.",
     type: "Personal project",
     role: "Solo. API design, architecture playbook, agent orchestration, and review.",
     status: "API built and tested. Mobile app in progress.",
@@ -677,6 +687,9 @@ if (deadbandDelta > deadbandM) {
     title: "Oripari",
     summary:
       "React Native and Firebase community app for Nepalis in Australia, shipped to both stores.",
+    seoTitle: "Oripari Case Study · React Native & Firebase Community App",
+    seoDescription:
+      "React Native and Firebase community app for Nepalis in Australia, with rooms, jobs, events, chat, and real-time notifications on iOS and Android.",
     type: "Product work at Probits",
     role: "Web & Mobile Developer at Probits. Built the app and shipped it to both stores.",
     status: "Live on Google Play and the App Store",
@@ -736,6 +749,9 @@ if (deadbandDelta > deadbandM) {
     title: "MDESK",
     summary:
       "Institute-management SaaS for education consultancies, with a reusable React dashboard.",
+    seoTitle: "MDESK Case Study · Institute Management SaaS in React",
+    seoDescription:
+      "Institute-management SaaS built in React for education consultancies, covering admissions, student records, fees, and live attendance. The product is live.",
     type: "Product work at Margintop Solutions",
     role: "Frontend / Full-Stack Developer at Margintop Solutions. I built MDESK end to end.",
     status: "Live",
@@ -836,6 +852,10 @@ if (deadbandDelta > deadbandM) {
     title: "ReceiptRival",
     summary:
       "Expo and Convex bill-splitting app with real-time data, plus a Hono API.",
+    seoTitle:
+      "ReceiptRival Case Study · Expo, Convex & Hono Bill-Splitting App",
+    seoDescription:
+      "Expo bill-splitting app with Convex for real-time splits, plus a Hono and PostgreSQL API and an offline SQLite client that syncs receipts later.",
     type: "Personal project",
     role: "Solo. Expo apps, Convex backend, and the Hono API.",
     status: "In development",
@@ -1046,6 +1066,9 @@ if (existing) {
     slug: "clinical-talent",
     title: "Clinical Talent Australia",
     summary: "Site and dashboard, built at Margintop Solutions.",
+    seoTitle: "Clinical Talent Australia · Next.js Site and Dashboard",
+    seoDescription:
+      "Healthcare staffing website and dashboard for Clinical Talent Australia, with a Next.js public site and locale routes, built at Margintop Solutions.",
     type: "Client work at Margintop Solutions",
     role: "Frontend / Full-Stack Developer at Margintop Solutions. Built the site and the dashboard.",
     status: "Live",
@@ -1073,6 +1096,9 @@ if (existing) {
     title: "Heart to Help",
     summary:
       "Website for an NDIS disability support provider in Sydney, built freelance.",
+    seoTitle: "Heart to Help · NDIS Disability Support Website",
+    seoDescription:
+      "Website for Heart to Help, an NDIS disability support provider in Sydney and Waitara, built freelance as a Next.js app with ImageKit images.",
     type: "Freelance client project",
     role: "Freelance developer.",
     status: "Live",
