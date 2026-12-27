@@ -159,10 +159,10 @@ export const projects: Project[] = [
     slug: "mr-valuator",
     title: "Mr. Valuator",
     summary:
-      "Freelance web dashboard, freelancer portal, and Expo field app for site capture.",
-    seoTitle: "Mr. Valuator Case Study · Offline-First Expo & React App",
+      "An offline field app and web dashboard for property valuers in Nepal.",
+    seoTitle: "Mr. Valuator · Offline Property Valuation",
     seoDescription:
-      "Offline-first Expo field app with SQLite and MapLibre, plus a Refine freelancer portal and web dashboard for property valuers across Nepal.",
+      "How I built an app that lets property valuers in Nepal record site visits without a signal, then sync photos and measurements when they reconnect.",
     type: "Freelance client project",
     role: "Freelance developer. Field app, web dashboard, and freelancer portal.",
     status: "Live on the App Store",
@@ -426,10 +426,10 @@ const DHUR_PER_BIGHA = 400`,
     slug: "trailnav-nepal",
     title: "TrailNav Nepal",
     summary:
-      "Expo app and Hono API for geospatial trail data, built with parallel coding agents.",
-    seoTitle: "TrailNav Nepal Case Study · PostGIS, Hono & Expo App",
+      "A trail mapping API and a mobile app in development for trekkers in Nepal.",
+    seoTitle: "TrailNav Nepal · Trekking Maps and API",
     seoDescription:
-      "Expo trekking app and geospatial REST API for Nepal trails, built with MapLibre, Bun, Hono, PostGIS, and Cloudflare R2. The API is built and tested.",
+      "How I designed and tested a geospatial API for trekking routes in Nepal and how the mobile app will use that data to display trail maps.",
     type: "Personal project",
     role: "Solo. API design, architecture playbook, agent orchestration, and review.",
     status: "API built and tested. Mobile app in progress.",
@@ -686,10 +686,10 @@ if (deadbandDelta > deadbandM) {
     slug: "oripari",
     title: "Oripari",
     summary:
-      "React Native and Firebase community app for Nepalis in Australia, shipped to both stores.",
-    seoTitle: "Oripari Case Study · React Native & Firebase Community App",
+      "An iOS and Android app for Nepalis in Australia to find rooms, jobs and local events.",
+    seoTitle: "Oripari · Nepali Community App",
     seoDescription:
-      "React Native and Firebase community app for Nepalis in Australia, with rooms, jobs, events, chat, and real-time notifications on iOS and Android.",
+      "I built and released Oripari for iOS and Android. Nepalis in Australia use it to find rooms and jobs, chat with owners and discover local events.",
     type: "Product work at Probits",
     role: "Web & Mobile Developer at Probits. Built the app and shipped it to both stores.",
     status: "Live on Google Play and the App Store",
@@ -748,10 +748,10 @@ if (deadbandDelta > deadbandM) {
     slug: "mdesk",
     title: "MDESK",
     summary:
-      "Institute-management SaaS for education consultancies, with a reusable React dashboard.",
-    seoTitle: "MDESK Case Study · Institute Management SaaS in React",
+      "A React dashboard that connects admissions, student records and live attendance.",
+    seoTitle: "MDESK · Student Management Dashboard",
     seoDescription:
-      "Institute-management SaaS built in React for education consultancies, covering admissions, student records, fees, and live attendance. The product is live.",
+      "How I built a React dashboard for education consultancies so staff can track admissions, fees and attendance in one student record.",
     type: "Product work at Margintop Solutions",
     role: "Frontend / Full-Stack Developer at Margintop Solutions. I built MDESK end to end.",
     status: "Live",
@@ -851,11 +851,10 @@ if (deadbandDelta > deadbandM) {
     slug: "receipt-rival",
     title: "ReceiptRival",
     summary:
-      "Expo and Convex bill-splitting app with real-time data, plus a Hono API.",
-    seoTitle:
-      "ReceiptRival Case Study · Expo, Convex & Hono Bill-Splitting App",
+      "A mobile app for scanning receipts, splitting bills and keeping track of who owes what.",
+    seoTitle: "ReceiptRival · Bill Splitting App",
     seoDescription:
-      "Expo bill-splitting app with Convex for real-time splits, plus a Hono and PostgreSQL API and an offline SQLite client that syncs receipts later.",
+      "How I handle rounding, offline receipts and duplicate uploads in ReceiptRival, a mobile app for splitting bills with friends.",
     type: "Personal project",
     role: "Solo. Expo apps, Convex backend, and the Hono API.",
     status: "In development",
@@ -1065,10 +1064,11 @@ if (existing) {
   {
     slug: "clinical-talent",
     title: "Clinical Talent Australia",
-    summary: "Site and dashboard, built at Margintop Solutions.",
-    seoTitle: "Clinical Talent Australia · Next.js Site and Dashboard",
+    summary:
+      "A recruitment website and dashboard for an Australian healthcare staffing agency.",
+    seoTitle: "Clinical Talent Australia · Recruitment Website",
     seoDescription:
-      "Healthcare staffing website and dashboard for Clinical Talent Australia, with a Next.js public site and locale routes, built at Margintop Solutions.",
+      "At Margintop Solutions, I built the website and dashboard for Clinical Talent Australia, an agency that places healthcare workers across Australia.",
     type: "Client work at Margintop Solutions",
     role: "Frontend / Full-Stack Developer at Margintop Solutions. Built the site and the dashboard.",
     status: "Live",
@@ -1096,9 +1096,9 @@ if (existing) {
     title: "Heart to Help",
     summary:
       "Website for an NDIS disability support provider in Sydney, built freelance.",
-    seoTitle: "Heart to Help · NDIS Disability Support Website",
+    seoTitle: "Heart to Help · Disability Support Website",
     seoDescription:
-      "Website for Heart to Help, an NDIS disability support provider in Sydney and Waitara, built freelance as a Next.js app with ImageKit images.",
+      "I built a Next.js website for Heart to Help, a disability support provider in Sydney and Waitara, with ImageKit serving the site’s images.",
     type: "Freelance client project",
     role: "Freelance developer.",
     status: "Live",

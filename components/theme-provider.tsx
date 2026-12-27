@@ -5,6 +5,7 @@ import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
 function ThemeProvider({
   children,
+  scriptProps,
   ...props
 }: React.ComponentProps<typeof NextThemesProvider>) {
   return (
@@ -14,6 +15,13 @@ function ThemeProvider({
       enableSystem
       disableTransitionOnChange
       {...props}
+      scriptProps={{
+        ...scriptProps,
+        // The blocking theme script only needs to run from the server HTML.
+        // A script created on the client never executes, and React 19 warns
+        // unless that copy is a non-JavaScript data block.
+        type: typeof window === "undefined" ? "text/javascript" : "text/plain",
+      }}
     >
       <ThemeHotkey />
       <div className="flex min-h-dvh flex-col">{children}</div>

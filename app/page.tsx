@@ -10,17 +10,28 @@ import Services from "@/components/services/Services"
 import DarkModeToggle from "@/components/DarkModeToggle"
 import Process from "@/components/process/Process"
 import Contact from "@/components/contact/Contact"
+import JsonLd from "@/components/seo/JsonLd"
+import { pageMetadata, siteConfig, siteJsonLd } from "@/lib/site"
+
+export const metadata = {
+  ...pageMetadata({
+    path: "/",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  }),
+  title: { absolute: siteConfig.title },
+}
 
 export default function HomePage() {
   return (
     <>
       <main id="top" className="flex flex-1 flex-col">
-        <h1 className="sr-only">Full-stack and mobile software engineer</h1>
+        <JsonLd data={siteJsonLd()} />
         <LayoutWrapper maxWidth="sm" padding="none">
           <Navbar />
         </LayoutWrapper>
         <LayoutWrapper maxWidth="full" padding="none">
-          <div className="relative h-[60dvh] w-full overflow-hidden sm:h-[min(80vh,900px)]">
+          <div className="relative h-[min(46svh,100vw)] w-full overflow-hidden sm:h-[min(60svh,720px)]">
             <div className="pointer-events-none absolute inset-0 z-0">
               <LayoutWrapper
                 maxWidth="full"
@@ -43,7 +54,7 @@ export default function HomePage() {
           </div>
         </LayoutWrapper>
         <LayoutWrapper maxWidth="sm" padding="none">
-          <div className="mt-12">
+          <div className="mt-6 sm:mt-8">
             <About />
           </div>
           <div className="mt-32">

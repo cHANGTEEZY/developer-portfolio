@@ -25,11 +25,12 @@ export function HeroCanvasGate() {
         src="/desk-poster.webp"
         alt=""
         fill
-        priority
+        loading="eager"
+        fetchPriority="high"
         unoptimized
         sizes="(min-width: 1280px) 80rem, 100vw"
         className={cn(
-          "pointer-events-none object-contain object-center transition-opacity duration-500",
+          "pointer-events-none object-center transition-opacity duration-500 sm:object-contain!",
           show && ready && "opacity-0"
         )}
       />

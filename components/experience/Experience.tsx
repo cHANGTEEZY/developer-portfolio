@@ -67,14 +67,18 @@ const TIMELINE: TimelineEntry[] = ROLES.map((role) => ({
 
 export function Experience() {
   return (
-    <section aria-labelledby="experience-heading">
+    <section
+      id="experience"
+      className="scroll-mt-8"
+      aria-labelledby="experience-heading"
+    >
       <header className="max-w-[38rem]">
         <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
           Experience
         </p>
         <h2
           id="experience-heading"
-          className="mt-4 font-maru text-4xl leading-[1.05] font-bold tracking-tight text-foreground sm:text-5xl"
+          className="font-maru mt-4 text-4xl leading-[1.05] font-bold tracking-tight text-foreground sm:text-5xl"
         >
           Where I&apos;ve worked
         </h2>

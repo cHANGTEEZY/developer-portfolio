@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 /**
  * Canonical site URL for metadata, sitemap, and structured data.
  * Set NEXT_PUBLIC_SITE_URL in production (e.g. https://yoursite.com).
@@ -13,8 +15,7 @@ export function getSiteUrl(): string {
 
 export const siteConfig = {
   name: "Sushank Gurung",
-  title:
-    "Sushank Gurung · Full-Stack & Mobile Software Engineer (React, React Native, TypeScript)",
+  title: "Sushank Gurung | Software Engineer",
   jobTitle: "Software Engineer",
   email: "sushankgurung2002@gmail.com",
   /** Nepal mobile number, as dialed locally. */
@@ -24,20 +25,7 @@ export const siteConfig = {
   githubUrl: "https://github.com/cHANGTEEZY",
   linkedinUrl: "https://www.linkedin.com/in/sushank-gurung/",
   description:
-    "Sushank Gurung is a full-stack web and mobile engineer in Kathmandu with about 3 years building React, Next.js, React Native (Expo), and Node/Hono apps.",
-  keywords: [
-    "Sushank Gurung",
-    "Full-Stack Developer Nepal",
-    "React Native Developer",
-    "Expo",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "Hono",
-    "PostgreSQL",
-    "Kathmandu",
-    "Lalitpur",
-  ],
+    "I build web and mobile apps in Kathmandu, Nepal. Explore my work on offline tools for property valuers and a community app for Nepalis in Australia.",
   knowsAbout: [
     "React",
     "Next.js",
@@ -50,14 +38,6 @@ export const siteConfig = {
     "PostgreSQL",
     "PostGIS",
     "Docker",
-    "Cloudflare Workers",
-  ],
-  creator: "Sushank Gurung",
-  authors: [
-    {
-      name: "Sushank Gurung",
-      url: "https://www.linkedin.com/in/sushank-gurung/",
-    },
   ],
   twitterHandle: "@SushankGurung",
   sameAs: [
@@ -65,19 +45,57 @@ export const siteConfig = {
     "https://www.linkedin.com/in/sushank-gurung/",
     "https://x.com/SushankGurung",
   ],
-  /** Open Graph / Twitter card image (public path). */
-  defaultOgImage: "/og-default.png",
+  avatar: "/sushank-gurung.webp",
+  defaultOgImage: "/og/sushank-gurung.jpg",
 } as const
 
-const PERSON_ID = "#person"
-const WEBSITE_ID = "#website"
+/** Keep each page's canonical URL and share cards in sync. */
+export function pageMetadata({
+  path,
+  title,
+  description,
+  image = siteConfig.defaultOgImage,
+  alt = siteConfig.title,
+  type = "website",
+}: {
+  path: string
+  title: string
+  description: string
+  image?: string
+  alt?: string
+  type?: "website" | "article"
+}): Metadata {
+  const url = new URL(path, getSiteUrl()).href
+  const card = { url: image, width: 1200, height: 630, alt }
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type,
+      locale: "en_US",
+      url,
+      siteName: siteConfig.name,
+      title,
+      description,
+      images: [card],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      creator: siteConfig.twitterHandle,
+      images: [card],
+    },
+  }
+}
 
-/** Person + WebSite JSON-LD for name signals (e.g. Google). */
+/** Only the home page describes the site and serves as the author's profile. */
 export function siteJsonLd() {
-  const url = getSiteUrl()
-  const personUrl = `${url}${PERSON_ID}`
-  const websiteUrl = `${url}${WEBSITE_ID}`
-  const imageUrl = `${url}${siteConfig.defaultOgImage}`
+  const url = `${getSiteUrl()}/`
+  const personUrl = `${url}#person`
+  const websiteUrl = `${url}#website`
+  const imageUrl = new URL(siteConfig.avatar, url).href
 
   return {
     "@context": "https://schema.org",
@@ -86,6 +104,7 @@ export function siteJsonLd() {
         "@type": "Person",
         "@id": personUrl,
         name: siteConfig.name,
+        alternateName: "cHANGTEEZY",
         email: siteConfig.email,
         jobTitle: siteConfig.jobTitle,
         description: siteConfig.description,
@@ -104,7 +123,23 @@ export function siteJsonLd() {
         "@id": websiteUrl,
         url,
         name: siteConfig.name,
+        alternateName: [`${siteConfig.name} Portfolio`, new URL(url).hostname],
         publisher: { "@id": personUrl },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${url}#profile`,
+        url,
+        name: siteConfig.title,
+        description: siteConfig.description,
+        isPartOf: { "@id": websiteUrl },
+        mainEntity: { "@id": personUrl },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: imageUrl,
+          width: 256,
+          height: 256,
+        },
       },
     ],
   }

@@ -13,14 +13,11 @@ const Work = () => {
       className="mx-auto w-full max-w-4xl px-4 pt-10 sm:px-6"
     >
       <div className="flex flex-col items-center gap-2 text-center">
-        <span className="font-mono text-xs text-muted-foreground">
-          PROJECTS
-        </span>
         <h2
           id="projects-heading"
           className="font-maru text-2xl font-bold tracking-tight sm:text-3xl"
         >
-          Projects
+          Web and mobile projects
         </h2>
       </div>
 
@@ -41,14 +38,24 @@ const Work = () => {
                   {project.type}
                 </p>
                 <h3 className="font-maru mt-2 text-2xl font-bold tracking-tight">
-                  {project.title}
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {project.title}
+                  </Link>
                 </h3>
                 <p className="mt-2 font-sans text-sm leading-6 text-muted-foreground">
                   {project.summary}
                 </p>
               </div>
               <GlassButton asChild size="sm" className="mt-auto">
-                <Link href={`/projects/${project.slug}`}>Case study</Link>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  aria-label={`${project.title} case study`}
+                >
+                  Case study
+                </Link>
               </GlassButton>
             </li>
           )

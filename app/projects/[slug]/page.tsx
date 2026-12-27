@@ -14,7 +14,7 @@ import {
   type CodeSnippet,
   type Project,
 } from "@/lib/projects"
-import { getSiteUrl } from "@/lib/site"
+import { getSiteUrl, pageMetadata, siteConfig } from "@/lib/site"
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -31,32 +31,14 @@ export async function generateMetadata({
   const project = getProject(slug)
   if (!project) return { title: "Project" }
 
-  const pageUrl = `${getSiteUrl()}/projects/${project.slug}`
-  const description = project.seoDescription ?? project.summary
-
-  return {
-    title: project.seoTitle ?? project.title,
-    description,
-    alternates: { canonical: pageUrl },
-    openGraph: {
-      type: "article",
-      url: pageUrl,
-      title: project.seoTitle ?? project.title,
-      description,
-      images: [
-        {
-          url: `/og/${project.slug}.png`,
-          alt: `${project.title} case study`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: project.seoTitle ?? project.title,
-      description,
-      images: [`/og/${project.slug}.png`],
-    },
-  }
+  return pageMetadata({
+    path: `/projects/${project.slug}`,
+    title: project.seoTitle,
+    description: project.seoDescription,
+    image: `/og/${project.slug}.png`,
+    alt: `${project.title} case study by ${siteConfig.name}`,
+    type: "article",
+  })
 }
 
 const labelClass =
@@ -175,18 +157,23 @@ export default async function ProjectPage({ params }: PageProps) {
 
   const toc = tocFor(project)
   const showToc = toc.length > 3
-  const pageUrl = `${getSiteUrl()}/projects/${project.slug}`
-  const description = project.seoDescription ?? project.summary
+  const base = getSiteUrl()
+  const pageUrl = `${base}/projects/${project.slug}`
   const projectJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "CreativeWork",
         name: project.title,
-        description,
+        description: project.seoDescription,
         url: pageUrl,
-        image: `${getSiteUrl()}/og/${project.slug}.png`,
-        author: { "@id": `${getSiteUrl()}#person` },
+        image: `${base}/og/${project.slug}.png`,
+        author: {
+          "@type": "Person",
+          "@id": `${base}/#person`,
+          name: siteConfig.name,
+          url: `${base}/`,
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -194,12 +181,18 @@ export default async function ProjectPage({ params }: PageProps) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Home",
-            item: getSiteUrl(),
+            name: siteConfig.name,
+            item: `${base}/`,
           },
           {
             "@type": "ListItem",
             position: 2,
+            name: "Projects",
+            item: `${base}/projects`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: project.title,
             item: pageUrl,
           },
@@ -230,12 +223,20 @@ export default async function ProjectPage({ params }: PageProps) {
         }
       >
         <article className="min-w-0 px-6 py-10 sm:px-0">
-          <Link
-            href="/#projects"
-            className="font-mono text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground"
           >
-            All projects
-          </Link>
+            <Link href="/" className={linkClass}>
+              {siteConfig.name}
+            </Link>
+            <span aria-hidden>/</span>
+            <Link href="/projects" className={linkClass}>
+              Projects
+            </Link>
+            <span aria-hidden>/</span>
+            <span aria-current="page">{project.title}</span>
+          </nav>
 
           <header className="mt-6 max-w-[40rem]">
             {project.image ? (
@@ -455,7 +456,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
           <div className="mt-16 border-t border-border pt-6">
             <Link
-              href="/#projects"
+              href="/projects"
               className="font-mono text-xs text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
               All projects

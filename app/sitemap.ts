@@ -1,21 +1,23 @@
 import type { MetadataRoute } from "next"
 
 import { projects } from "@/lib/projects"
-import { getSiteUrl } from "@/lib/site"
+import { getSiteUrl, siteConfig } from "@/lib/site"
 
-const LAST_UPDATED = new Date("2026-12-26")
+const lastModified = new Date("2026-12-27")
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl()
-  const lastModified = LAST_UPDATED
-
   return [
-    { url: base, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: `${base}/`, lastModified, images: [`${base}${siteConfig.avatar}`] },
+    {
+      url: `${base}/projects`,
+      lastModified,
+      images: [`${base}/og/projects.png`],
+    },
     ...projects.map((project) => ({
       url: `${base}/projects/${project.slug}`,
       lastModified,
-      changeFrequency: "monthly" as const,
-      priority: project.compact ? 0.6 : 0.8,
+      images: [`${base}/og/${project.slug}.png`],
     })),
   ]
 }
